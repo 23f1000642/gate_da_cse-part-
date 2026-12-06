@@ -32,3 +32,36 @@ window.drawGraph = function (nodes, edges, w, h, cap, opts) {
   s += `</svg>${cap ? `<div class="cap">${cap}</div>` : ''}</div>`;
   return s;
 };
+
+// PYQ files call addPYQ(topicId, { trend: html, qs: [...] }).
+// Each PYQ: { pyq: 'GATE DA 2025', type, level, q, options?, answer, think[], steps[], trick }
+window.PYQ = {};
+window.addPYQ = function (topicId, data) {
+  const cur = window.PYQ[topicId] || { trend: '', qs: [] };
+  if (data.trend) cur.trend += data.trend;
+  cur.qs = cur.qs.concat(data.qs || []);
+  window.PYQ[topicId] = cur;
+};
+
+// drawTree(['a', ['b', ['c'], null], ['e']], cap): binary tree from nested [label, left, right].
+// Positions come from in-order rank, so left/right children are shown on the correct side.
+window.drawTree = function (t, cap) {
+  const nodes = [], edges = [];
+  let rank = 0, depth = 0;
+  (function walk(n, d, parent) {
+    if (!n) return;
+    const me = { lab: n[0], d };
+    walk(n[1], d + 1, me);
+    me.x = rank++;
+    nodes.push(me);
+    if (parent) edges.push([parent, me]);
+    walk(n[2], d + 1, me);
+    depth = Math.max(depth, d);
+  })(t, 0, null);
+  const gap = Math.max(34, Math.min(60, 560 / Math.max(rank, 1)));
+  const w = rank * gap + 20, h = (depth + 1) * 56 + 10;
+  const idx = new Map(nodes.map((n, i) => [n, i]));
+  return drawGraph(nodes.map(n => [n.lab, n.x * gap + gap / 2 + 10, n.d * 56 + 28]),
+    edges.map(([a, b]) => [idx.get(a), idx.get(b)]), w, h, cap, { r: 16 })
+    .replace('<svg ', `<svg style="max-width:${Math.round(w * 0.85)}px" `);
+};

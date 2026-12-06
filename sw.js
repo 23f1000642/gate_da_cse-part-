@@ -1,5 +1,5 @@
 // Offline support: cache the app files so it opens without internet after the first visit.
-const CACHE = 'da-guru-v2';
+const CACHE = 'da-guru-v120';
 const FILES = [
   './', './index.html', './css/style.css', './js/registry.js', './js/app.js', './manifest.webmanifest', './icons/icon.svg',
   "./data/dsa/01-python.js",
@@ -15,6 +15,13 @@ const FILES = [
   "./data/dsa/11-graph-theory.js",
   "./data/dsa/12-traversals.js",
   "./data/dsa/13-shortest-path.js",
+  "./data/pyq/linked-list.js",
+  "./data/pyq/queue.js",
+  "./data/pyq/stack.js",
+  "./data/pyq/trees-binary.js",
+  "./data/pyq/trees-bst.js",
+  "./data/pyq/trees-heap.js",
+  "./data/pyq/trees-more.js"
 ];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {

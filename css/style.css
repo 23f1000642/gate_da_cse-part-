@@ -243,3 +243,6 @@ table.t th{background:var(--brand-soft)}
 .st-note{text-align:center;margin:12px 0;min-height:48px}
 .st-ctrl{display:flex;justify-content:center;align-items:center;gap:12px}
 .st-count{font-size:14px;color:var(--muted);font-weight:700}
+.pill.src{background:var(--brand-soft);color:var(--brand)}
+.pill.src.da{background:var(--accent);color:#3a2600}
+.trend{border-left:6px solid var(--brand)}

@@ -15,8 +15,18 @@
   if (!store || typeof store !== 'object') store = {};
   store.read = store.read || {}; store.q = store.q || {};
   const save = () => ls.set(KEY, JSON.stringify(store));
-  const qKey = (tid, i) => tid + '#' + i;
+  const qKey = (tid, i) => { const t = window.TOPICS.find(x => x.id === tid); return tid + '#' + ((t && t.questions[i] && t.questions[i].key) || i); };
 
+  // ---------- PYQs replace practice questions: GATE DA first, then newest year first ----------
+  const yearOf = q => +((q.pyq.match(/(19|20)\d\d/) || [0])[0]);
+  const isDA = q => /GATE (DA|DS&AI)/.test(q.pyq);
+  const hash = str => { let h = 0; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  window.TOPICS.forEach(t => {
+    const p = (window.PYQ || {})[t.id] || { trend: '', qs: [] };
+    t.trend = p.trend;
+    t.questions = p.qs.slice().sort((a, b) => (isDA(b) - isDA(a)) || (yearOf(b) - yearOf(a)));
+    t.questions.forEach(q => { q.key = hash(q.pyq + '|' + q.q); });
+  });
   const topics = () => window.TOPICS.slice().sort((a, b) => a.order - b.order);
   const byId = id => window.TOPICS.find(t => t.id === id);
 
@@ -197,16 +207,17 @@
         <div><div class="crumb"><a href="#topics">Topics</a> › ${t.group}</div><h1>${t.title}</h1><p>${t.tagline}</p></div>
       </header>
       <nav class="tabs" aria-label="Sections">
-        <a class="chip" href="#" data-go="learn">Concept</a><a class="chip" href="#" data-go="formulas">Tricks</a><a class="chip" href="#" data-go="traps">Galtiyan</a><a class="chip" href="#" data-go="practice-sec">Questions (${p.total})</a>
+        ${t.trend ? '<a class="chip" href="#" data-go="trend">PYQ trend</a>' : ''}<a class="chip" href="#" data-go="learn">Concept</a><a class="chip" href="#" data-go="formulas">Tricks</a><a class="chip" href="#" data-go="traps">Galtiyan</a><a class="chip" href="#" data-go="practice-sec">PYQs (${p.total})</a>
       </nav>
+      ${t.trend ? `<section id="trend" class="card lesson trend"><h2><span class="n">%</span><span>GATE PYQ trend: kya poocha jaata hai</span></h2>${t.trend}</section>` : ''}
       <section class="card story">${teacherSVG}<div>${t.story}</div></section>
       <div id="learn">${t.sections.map((s, i) => `<section class="card lesson"><h2><span class="n">${i + 1}</span><span>${s.title}</span></h2>${s.html}</section>`).join('')}</div>
       <section id="formulas" class="box formula"><h2>Yaad rakhne ki tricks aur formulas</h2><ul>${t.formulas.map(f => `<li>${f}</li>`).join('')}</ul></section>
       <section id="traps" class="box trap"><h2>GATE mein yahan log galti karte hain</h2><ul>${t.traps.map(f => `<li>${f}</li>`).join('')}</ul></section>
       <div class="read-row"><button class="btn read ${p.read ? 'done' : ''}" id="readBtn">${p.read ? '✓ Lesson padh liya' : 'Maine yeh lesson samajh liya'}</button></div>
-      <section id="practice-sec"><h2 class="sec-title">GATE-style questions</h2>
-        <p class="sub">Pehle khud socho, kaagaz-pen se karo. Phir answer check karo. Atak jao toh <b>Solution dikhao</b> dabao.</p>
-        ${t.questions.map((q, i) => questionHTML(t, i, i + 1)).join('')}
+      <section id="practice-sec"><h2 class="sec-title">GATE PYQs (${p.total})</h2>
+        ${p.total ? `<p class="sub">Asli GATE questions: pehle GATE DA, phir CSE (naye se purane). Pehle khud socho, kaagaz-pen se karo. Atak jao toh <b>Topper ka solution</b> dabao.</p>
+        ${t.questions.map((q, i) => questionHTML(t, i, i + 1)).join('')}` : '<div class="card empty">Is topic ke PYQs abhi add ho rahe hain. Jaldi aa jayenge.</div>'}
       </section>
       <div class="pager">
         ${prev ? `<a class="btn ghost" href="#t-${prev.id}">← ${prev.title}</a>` : '<span></span>'}
@@ -238,13 +249,13 @@
         `<label class="opt"><input type="${inp}" name="${t.id}-${i}" value="${j}"><span class="opt-l">${'ABCD'[j]}</span><span>${o}</span></label>`).join('')}</div>`;
     }
     return `<div class="card q ${st || ''}" data-t="${t.id}" data-i="${i}">
-      <div class="q-head"><span class="q-no">Q${num}</span><span class="pill">${typeName[q.type]}</span><span class="pill ${q.level.toLowerCase()}">${levelName[q.level]}</span>${st === 'right' ? '<span class="q-done">✓ ho gaya</span>' : ''}${showFrom ? `<a class="q-from" href="#t-${t.id}">${t.title}</a>` : ''}</div>
+      <div class="q-head"><span class="q-no">Q${num}</span><span class="pill src ${isDA(q) ? 'da' : ''}">${q.pyq}</span><span class="pill">${typeName[q.type]}</span><span class="pill ${q.level.toLowerCase()}">${levelName[q.level]}</span>${st === 'right' ? '<span class="q-done">✓ ho gaya</span>' : ''}${showFrom ? `<a class="q-from" href="#t-${t.id}">${t.title}</a>` : ''}</div>
       <div class="q-text">${q.q}</div>
       ${body}
-      <div class="q-actions"><button class="btn check">Answer check karo</button><button class="btn ghost sol-btn" aria-expanded="false">Solution dikhao</button></div>
+      <div class="q-actions"><button class="btn check">Answer check karo</button><button class="btn ghost sol-btn" aria-expanded="false">Topper ka solution</button></div>
       <div class="verdict" role="status"></div>
       <div class="solution" hidden>
-        <h4>Kaise sochein</h4><ol>${q.think.map(s => `<li>${s}</li>`).join('')}</ol>
+        <h4>Topper kaise sochta hai</h4><ol>${q.think.map(s => `<li>${s}</li>`).join('')}</ol>
         <h4>Step-by-step solution</h4><ol>${q.steps.map(s => `<li>${s}</li>`).join('')}</ol>
         <div class="answer-line">Sahi answer: ${answerText(q)}</div>
         <div class="trick"><b>Trick:</b> ${q.trick}</div>
@@ -264,7 +275,7 @@
     div.querySelector('.sol-btn').onclick = e => {
       const sol = div.querySelector('.solution');
       sol.hidden = !sol.hidden;
-      e.currentTarget.textContent = sol.hidden ? 'Solution dikhao' : 'Solution chhupao';
+      e.currentTarget.textContent = sol.hidden ? 'Topper ka solution' : 'Solution chhupao';
       e.currentTarget.setAttribute('aria-expanded', String(!sol.hidden));
     };
     const nat = div.querySelector('.nat input');
@@ -325,13 +336,15 @@
   }
 
   // ---------- practice mode ----------
-  const pr = { topic: 'all', level: 'all', status: 'all', pos: 0 };
+  const pr = { topic: 'all', level: 'all', status: 'all', src: 'all', pos: 0 };
   function practicePool() {
     const pool = [];
     topics().forEach(t => t.questions.forEach((q, i) => {
       const st = store.q[qKey(t.id, i)];
       if (pr.topic !== 'all' && t.id !== pr.topic) return;
       if (pr.level !== 'all' && q.level !== pr.level) return;
+      if (pr.src === 'da' && !isDA(q)) return;
+      if (pr.src === 'cse' && isDA(q)) return;
       if (pr.status === 'todo' && st === 'right') return;
       if (pr.status === 'wrong' && st !== 'wrong') return;
       pool.push([t, i]);
@@ -343,9 +356,10 @@
     if (pr.pos >= pool.length) pr.pos = Math.max(0, pool.length - 1);
     const chip = (key, val, label) => `<button class="chip ${pr[key] === val ? 'on' : ''}" data-k="${key}" data-v="${val}">${label}</button>`;
     const cur = pool[pr.pos];
-    app.innerHTML = `<h1>Practice</h1><p class="sub">Ek-ek question, saare topics mix. Filter lagao aur shuru ho jao.</p>
+    app.innerHTML = `<h1>PYQ Practice</h1><p class="sub">Ek-ek asli GATE PYQ, saare topics mix. Filter lagao aur shuru ho jao.</p>
       <div class="card practice-bar">
-        <div class="chips">${chip('topic', 'all', 'Saare topics')}${topics().map(t => chip('topic', t.id, t.title)).join('')}</div>
+        <div class="chips">${chip('topic', 'all', 'Saare topics')}${topics().filter(t => t.questions.length).map(t => chip('topic', t.id, t.title)).join('')}</div>
+        <div class="chips">${chip('src', 'all', 'Saare PYQs')}${chip('src', 'da', 'Sirf GATE DA')}${chip('src', 'cse', 'GATE CSE/IT')}</div>
         <div class="chips">${chip('level', 'all', 'Har level')}${chip('level', 'Easy', 'Easy')}${chip('level', 'Medium', 'Medium')}${chip('level', 'Hard', 'Hard')}
           <span style="width:10px;flex:none"></span>${chip('status', 'all', 'Sab')}${chip('status', 'todo', 'Abhi baaki')}${chip('status', 'wrong', 'Jo galat hue')}</div>
       </div>

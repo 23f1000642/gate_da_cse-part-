@@ -1,0 +1,268 @@
+addPYQ('stack', {
+  trend: `<p><b>Stack ke 17 objective PYQs (1991–2025)</b> dekhe. GATE baar-baar yahi 5 cheezein poochta hai:</p>
+<div class="tablewrap"><table class="t">
+<tr><th>Pattern</th><th>Kitni baar</th><th>Example PYQs</th></tr>
+<tr><td><b>Push/pop sequence simulate karo</b> (stack + queue mix)</td><td>6</td><td>CSE 1991, 2021, 2023, DA 2025, IT 2005</td></tr>
+<tr><td><b>Postfix evaluate / infix → postfix</b></td><td>3</td><td>CSE 1995, 2015, IT 2007</td></tr>
+<tr><td><b>Kaun sa output order possible hai</b> (stack permutation)</td><td>3</td><td>CSE 1994, 2024, IT 2004</td></tr>
+<tr><td><b>Stack se queue / do stacks ek array mein</b></td><td>3</td><td>CSE 2004, 2014</td></tr>
+<tr><td><b>Stack ko augment karo</b> (O(1) min) / stack-life formula</td><td>2</td><td>CSE 2025, 2003</td></tr>
+</table></div>
+<div class="remember">Topper ka rule: stack ke 80% PYQs sirf <b>dhyan se simulate</b> karne ke hain. Har operation ke baad stack ki line likho (left = bottom, right = top). Dimaag mein mat karo.</div>`,
+  qs: [
+    {
+      pyq: 'GATE DA 2025', type: 'nat', level: 'Medium',
+      q: `Consider the following pseudocode.<pre><code>Create empty stack S
+Set x=0, flag=0, sum=0
+Push x onto S
+while (S is not empty){
+  if (flag equals 0){
+    Set x = x+1
+    Push x onto S}
+  if (x equals 8):
+    Set flag=1
+  if (flag equals 1){
+    x = Pop(S)
+    if (x is odd):
+      Pop (S)
+    Set sum = sum + x}
+}
+Output sum</code></pre>The value of <code>sum</code> output by a program executing the above pseudocode is ______ (Answer in integer)`,
+      answer: 24,
+      think: ['Do phases hain: pehle flag = 0 mein sirf push hota hai (x = 1, 2, ... 8). Jab x = 8 hua, flag = 1 aur ab sirf pop hota hai.', 'Pop phase mein: jo pop hua woh sum mein judta hai, par agar woh odd tha toh uske neeche wala bhi <b>bina jode</b> phenk diya jaata hai.', 'Toh stack likho aur pop phase ko dhyan se chalao.'],
+      steps: ['Push phase: S = [0, 1, 2, 3, 4, 5, 6, 7, 8]. x = 8 hote hi flag = 1, aur usi iteration mein pop shuru.', 'Pop 8 (even) → sum = 8. S = [0..7]', 'Pop 7 (odd) → 6 ko bhi pop karke phenko → sum = 15. S = [0..5]', 'Pop 5 (odd) → 4 phenko → sum = 20. S = [0..3]', 'Pop 3 (odd) → 2 phenko → sum = 23. S = [0, 1]', 'Pop 1 (odd) → 0 phenko → sum = 24. S khaali, loop khatam.', 'Answer = <b>24</b>'],
+      trick: 'Pattern dekho: even pop ho raha hai sirf 8, baaki har odd apne neeche ke even ko kha jaata hai. Sum = 8 + 7 + 5 + 3 + 1 = 24.'
+    },
+    {
+      pyq: 'GATE CSE 2025', type: 'msq', level: 'Medium',
+      q: `Consider a stack data structure into which we can PUSH and POP records. Assume that each record pushed in the stack has a positive integer key and that all keys are distinct.<br><br>We wish to augment the stack data structure with an O(1) time MIN operation that returns a pointer to the record with smallest key present in the stack<ol><li>without deleting the corresponding record, and</li><li>without increasing the complexities of the standard stack operations.</li></ol>Which one or more of the following approach(es) can achieve it?`,
+      options: ['Keep with every record in the stack, a pointer to the record with the smallest key below it.', 'Keep a pointer to the record with the smallest key in the stack.', 'Keep an auxiliary array in which the key values of the records in the stack are maintained in sorted order.', 'Keep a Min-Heap in which the key values of the records in the stack are maintained.'],
+      answer: [0],
+      think: ['Teen shartein hain: MIN O(1), push O(1), pop O(1). Har option ko teeno par jaancho.', 'Sabse khatarnaak operation POP hai: agar minimum hi pop ho gaya, toh naya minimum O(1) mein kaise milega?'],
+      steps: ['A: har record apne neeche tak ka minimum yaad rakhta hai. Push: min(naya, neeche wale ka min) → O(1). Pop: naye top ke paas uska min pehle se likha hai → O(1). ✔', 'B: sirf ek pointer. Agar minimum pop ho gaya, toh naya minimum dhoondhne ke liye poora stack scan → O(n). ✘', 'C: sorted array mein insert/delete O(n) (shifting) → push/pop slow ho gaye. ✘', 'D: min-heap mein insert/delete O(log n) → push/pop O(1) se O(log n) ho gaye. ✘', 'Answer: <b>A</b>'],
+      trick: '"Har level apna min saath le ke chale" = Min-Stack ka standard trick. Har pop ke baad answer turant tayaar.'
+    },
+    {
+      pyq: 'GATE CSE 2024', type: 'msq', level: 'Medium',
+      q: `Let S1 and S2 be two stacks. S1 has capacity of 4 elements. S2 has capacity of 2 elements. S1 already has 4 elements: 100, 200, 300, and 400 (400 on top), whereas S2 is empty.<br><br>Only the following three operations are available:<ul><li>PushToS2: Pop the top element from S1 and push it on S2.</li><li>PushToS1: Pop the top element from S2 and push it on S1.</li><li>GenerateOutput: Pop the top element from S1 and output it to the user.</li></ul>Note that the pop operation is not allowed on an empty stack and the push operation is not allowed on a full stack.<br>Which of the following output sequences can be generated by using the above operations?`,
+      options: ['100, 200, 400, 300', '200, 300, 400, 100', '400, 200, 100, 300', '300, 200, 400, 100'],
+      answer: [1, 2, 3],
+      think: ['Output sirf S1 ke top se hota hai. S2 sirf 2 elements ka "parking" hai.', 'Har option ke liye: jo element chahiye, uske upar jo elements baithe hain unhe S2 mein park karna padega. Agar 2 se zyada park karne padein → impossible.'],
+      steps: ['A (100 pehle): 100 sabse neeche hai, uske upar 200, 300, 400 = 3 elements park karne padenge, S2 mein sirf 2 jagah → ✘', 'B (200 pehle): 400, 300 ko S2 mein park (S2 = [400, 300], top 300). Output 200. Ab 300 chahiye: S2 se S1 mein laao, output 300. Phir 400 laao, output. Phir 100. ✔', 'C (400 pehle): output 400. 200 chahiye: 300 park, output 200. 100 output. Phir 300 wapas S1 mein laao, output. ✔', 'D (300 pehle): 400 park, output 300, output 200, 400 wapas laao, output, phir 100. ✔', 'Answer: <b>B, C, D</b>'],
+      trick: 'Pehla output element dekho: uske upar kitne elements hain? Woh S2 ki capacity (2) se zyada nahi hone chahiye. A wahin fail.'
+    },
+    {
+      pyq: 'GATE CSE 2023', type: 'nat', level: 'Easy',
+      q: `Consider a sequence a of elements a₀ = 1, a₁ = 5, a₂ = 7, a₃ = 8, a₄ = 9, and a₅ = 2. The following operations are performed on a stack S and a queue Q, both of which are initially empty.<ol type="I"><li>push the elements of a from a₀ to a₅ in that order into S.</li><li>enqueue the elements of a from a₀ to a₅ in that order into Q.</li><li>pop an element from S.</li><li>dequeue an element from Q.</li><li>pop an element from S.</li><li>dequeue an element from Q.</li><li>dequeue an element from Q and push the same element into S.</li><li>Repeat operation VII three times.</li><li>pop an element from S.</li><li>pop an element from S.</li></ol>The top element of S after executing the above operations is ______.`,
+      answer: 8,
+      think: ['Stack aur queue dono ki line alag-alag likho. Stack: right = top. Queue: left = front.'],
+      steps: ['I, II: S = [1,5,7,8,9,2], Q = [1,5,7,8,9,2]', 'III: pop S → 2 gaya. S = [1,5,7,8,9]', 'IV: dequeue Q → 1 gaya. Q = [5,7,8,9,2]', 'V: pop S → 9 gaya. S = [1,5,7,8]', 'VI: dequeue → 5 gaya. Q = [7,8,9,2]', 'VII: dequeue 7, push S → S = [1,5,7,8,7]', 'VIII (3 baar): 8, 9, 2 → S = [1,5,7,8,7,8,9,2], Q = []', 'IX, X: pop 2, pop 9 → S = [1,5,7,8,7,8]', 'Top = <b>8</b>'],
+      trick: 'Do data structures ek saath ho toh do alag lines rakho, har step par sirf ek line badlo.'
+    },
+    {
+      pyq: 'GATE CSE 2021', type: 'nat', level: 'Easy',
+      q: `Consider the following sequence of operations on an empty stack.<br><code>push(54); push(52); pop(); push(55); push(62); s = pop();</code><br>Consider the following sequence of operations on an empty queue.<br><code>enqueue(21); enqueue(24); dequeue(); enqueue(28); enqueue(32); q = dequeue();</code><br>The value of s + q is ______.`,
+      answer: 86,
+      think: ['Stack mein last pushed pehle niklega, queue mein first enqueued pehle.'],
+      steps: ['Stack: [54, 52] → pop 52 → [54] → [54, 55, 62] → s = pop = <b>62</b>', 'Queue: [21, 24] → dequeue 21 → [24] → [24, 28, 32] → q = dequeue = <b>24</b>', 's + q = 62 + 24 = <b>86</b>'],
+      trick: 'Stack ka pop = sabse naya (62). Queue ka dequeue = sabse purana bacha hua (24).'
+    },
+    {
+      pyq: 'GATE CSE 2015', type: 'mcq', level: 'Easy',
+      q: 'The result evaluating the postfix expression <code>10 5 + 60 6 / * 8 −</code> is',
+      options: ['284', '213', '142', '71'],
+      answer: 2,
+      think: ['Number → push. Operator → do pop (pehla pop = right operand), result push.'],
+      steps: ['10 5 + → 15. Stack [15]', '60 6 / → 10. Stack [15, 10]', '* → 15 × 10 = 150. Stack [150]', '8 − → 150 − 8 = <b>142</b>'],
+      trick: 'Postfix ko infix bana lo: ((10 + 5) × (60 / 6)) − 8 = 142. Option C.'
+    },
+    {
+      pyq: 'GATE CSE 2015', type: 'nat', level: 'Easy',
+      q: `Consider the C program below<pre><code>#include &lt;stdio.h&gt;
+int *A, stkTop;
+int stkFunc (int opcode, int val)
+{
+    static int size=0, stkTop=0;
+    switch (opcode) {
+        case -1: size = val; break;
+        case 0: if (stkTop &lt; size ) A[stkTop++]=val; break;
+        default: if (stkTop) return A[--stkTop];
+    }
+    return -1;
+}
+int main()
+{
+    int B[20]; A=B; stkTop = -1;
+    stkFunc (-1, 10);
+    stkFunc (0, 5);
+    stkFunc (0, 10);
+    printf ("%d\\n", stkFunc(1, 0)+ stkFunc(1, 0));
+}</code></pre>The value printed by the above program is ______.`,
+      answer: 15,
+      think: ['Code ka matlab pehchano: opcode −1 = size set, 0 = push, baaki = pop.', '<code>static</code> stkTop function ke andar alag hai; main wala global stkTop = −1 isko affect nahi karta (trap!).'],
+      steps: ['stkFunc(−1, 10): size = 10', 'stkFunc(0, 5): push 5 → stack [5]', 'stkFunc(0, 10): push 10 → stack [5, 10]', 'Do baar pop: 10 aur 5. Sum = <b>15</b> (order chahe jo ho, sum same)'],
+      trick: 'Python mein socho: size=10; s=[]; s.append(5); s.append(10); print(s.pop()+s.pop()) → 15.'
+    },
+    {
+      pyq: 'GATE CSE 2014', type: 'mcq', level: 'Easy',
+      q: 'Suppose a stack implementation supports an instruction REVERSE, which reverses the order of elements on the stack, in addition to the PUSH and POP instructions. Which one of the following statements is TRUE (with respect to this modified stack)?',
+      options: ['A queue cannot be implemented using this stack.', 'A queue can be implemented where ENQUEUE takes a single instruction and DEQUEUE takes a sequence of two instructions.', 'A queue can be implemented where ENQUEUE takes a sequence of three instructions and DEQUEUE takes a single instruction.', 'A queue can be implemented where both ENQUEUE and DEQUEUE take a single instruction each.'],
+      answer: 2,
+      think: ['Queue mein naya element <b>peeche</b> jaana chahiye aur purana element <b>top</b> par (taaki POP se nikle).', 'Agar top par sabse purana rakhna hai, toh naya element neeche (bottom) chahiye. Bottom par kaise daalein? Ulta karo, daalo, wapas ulta karo.'],
+      steps: ['Rule: stack ka top = queue ka front (sabse purana).', 'ENQUEUE(x): REVERSE (ab bottom upar aa gaya), PUSH(x), REVERSE → x sabse neeche pahunch gaya. 3 instructions.', 'DEQUEUE: sirf POP (top = sabse purana). 1 instruction.', 'Answer: <b>C</b>'],
+      trick: '"Bottom par daalna" = Reverse, Push, Reverse. B galat hai kyunki Reverse + Pop ke baad stack ulta pada reh jaata hai aur agla enqueue galat jagah jayega.'
+    },
+    {
+      pyq: 'GATE CSE 2004', type: 'mcq', level: 'Easy',
+      q: 'The best data structure to check whether an arithmetic expression has balanced parentheses is a',
+      options: ['queue', 'stack', 'tree', 'list'],
+      answer: 1,
+      think: ['Jo bracket sabse <b>baad</b> mein khula, woh sabse <b>pehle</b> band hona chahiye. "Last in, first out".'],
+      steps: ['"(" mile → push, ")" mile → pop karke match karo.', 'Aakhir mein stack khaali → balanced. Answer: <b>stack</b>'],
+      trick: 'Nesting / brackets / undo / recursion → stack.'
+    },
+    {
+      pyq: 'GATE CSE 2004', type: 'mcq', level: 'Easy',
+      q: 'A single array A[1 … MAXSIZE] is used to implement two stacks. The two stacks grow from opposite ends of the array. Variables top1 and top2 (top1 &lt; top2) point to the location of the topmost element in each of the stacks. If the space is to be used efficiently, the condition for "stack full" is',
+      options: ['(top1 = MAXSIZE/2) and (top2 = MAXSIZE/2 + 1)', 'top1 + top2 = MAXSIZE', '(top1 = MAXSIZE/2) or (top2 = MAXSIZE)', 'top1 = top2 − 1'],
+      answer: 3,
+      think: ['Stack 1 left se badhta hai, stack 2 right se. "Efficient" matlab array ka koi bhi khaali slot bekaar na jaaye.', 'Full tab jab beech mein ek bhi khaali slot na bache.'],
+      steps: ['Dono tops ek-doosre ke bagal mein aa gaye: top1 + 1 = top2', 'Yaani <b>top1 = top2 − 1</b> → option D', 'A aur C beech mein deewar bana dete hain (ek stack bhara, doosre mein jagah fir bhi full bolega) → inefficient.'],
+      trick: 'Do stack, ek array: "full" = tops chhoo gaye.'
+    },
+    {
+      pyq: 'GATE CSE 2003', type: 'mcq', level: 'Medium',
+      q: 'Let S be a stack of size n ≥ 1. Starting with the empty stack, suppose we push the first n natural numbers in sequence, and then perform n pop operations. Assume that Push and Pop operations take X seconds each, and Y seconds elapse between the end of one such stack operation and the start of the next operation. For m ≥ 1, define the stack-life of m as the time elapsed from the end of Push(m) to the start of the pop operation that removes m from S. The average stack-life of an element of this stack is',
+      options: ['n(X + Y)', '3Y + 2X', 'n(X + Y) − X', 'Y + 2X'],
+      answer: 2,
+      think: ['Ek chhota n le ke formula banao, phir options mein daalo. n = 1 sabse aasaan.', 'Phir general case ke liye: element m ke push aur pop ke beech kitne operations aur gaps aate hain?'],
+      steps: ['n = 1: push(1), Y wait, pop(1). Stack-life = Y. Options mein n = 1: A = X + Y ✘, B ✘, C = X + Y − X = Y ✔, D ✘.', 'General: element m ke baad (n − m) aur push, phir (n − m) pop uske upar wale. Beech mein operations = 2(n − m), gaps = 2(n − m) + 1.', 'Life(m) = 2(n − m)X + (2(n − m) + 1)Y. Average over m = 1..n: average of (n − m) = (n − 1)/2.', 'Avg = (n − 1)X + nY = n(X + Y) − X ✔'],
+      trick: 'Formula wale options mein <b>n = 1</b> (ya chhota n) daal ke dekho. Aksar 3 options seedhe kat jaate hain.'
+    },
+    {
+      pyq: 'GATE CSE 1995', type: 'mcq', level: 'Easy',
+      q: 'The postfix expression for the infix expression <code>A + B * (C + D) / F + D * E</code> is:',
+      options: ['AB + CD + * F / D + E *', 'ABCD + * F / DE * + +', 'A * B + CD / F * DE + +', 'A + * BCD / F * DE + +'],
+      answer: 1,
+      think: ['Precedence se brackets lagao: * aur / pehle (left se right), phir + left se right.', 'Options mein jo operands ka order A B C D ... same rakhe aur sahi operator jagah ho, woh sahi.'],
+      steps: ['B * (C + D) → B C D + *', '... / F → B C D + * F /', 'D * E → D E *', 'Teen terms ka sum: A + [BCD+*F/] + [DE*]. Option B: A B C D + * F / D E * + + → ✔', 'Postfix mein operands ka order hamesha infix jaisa (A B C D F D E). A, C, D mein operator ulti jagah hain.'],
+      trick: 'Postfix mein <b>operands ka order kabhi nahi badalta</b>. Pehle yeh check karke options kaato.'
+    },
+    {
+      pyq: 'GATE CSE 1994', type: 'mcq', level: 'Medium',
+      q: 'Which of the following permutations can be obtained in the output (in the same order) using a stack assuming that the input is the sequence 1, 2, 3, 4, 5 in that order?',
+      options: ['3, 4, 5, 1, 2', '3, 4, 5, 2, 1', '1, 5, 2, 3, 4', '5, 4, 3, 1, 2'],
+      answer: 1,
+      think: ['Rule: jab koi bada number nikla, toh usse chhote jo abhi stack mein bache hain, woh <b>ulte (decreasing)</b> order mein hi niklenge.'],
+      steps: ['A: 3 nikla → 1, 2 stack mein (top 2). Baad mein "1, 2" chahiye, par top 2 hai → ✘', 'B: push 1,2,3 pop 3; push 4 pop 4; push 5 pop 5; pop 2; pop 1 → ✔', 'C: 5 nikla → 2, 3, 4 stack mein, top 4. "2" chahiye → ✘', 'D: 5, 4, 3 ke baad top 2 hai, "1" chahiye → ✘'],
+      trick: 'Jaldi check: kisi number x ke baad, x se chhote numbers decreasing order mein aane chahiye. "1, 2" increasing dikha → ✘.'
+    },
+    {
+      pyq: 'GATE CSE 1991', type: 'mcq', level: 'Easy',
+      q: 'The following sequence of operations is performed on a stack:<br><code>PUSH(10), PUSH(20), POP, PUSH(10), PUSH(20), POP, POP, POP, PUSH(20), POP</code><br>The sequence of values popped out is',
+      options: ['20, 10, 20, 10, 20', '20, 20, 10, 10, 20', '10, 20, 20, 10, 20', '20, 20, 10, 20, 10'],
+      answer: 1,
+      think: ['Har step ke baad stack likho.'],
+      steps: ['[10, 20] → POP 20 → [10]', '[10, 10, 20] → POP 20 → POP 10 → POP 10 → []', 'PUSH 20 → POP 20', 'Sequence: 20, 20, 10, 10, 20 → <b>B</b>'],
+      trick: 'Simple simulation, 20 second ka sawaal. Line likhne se galti zero.'
+    },
+    {
+      pyq: 'GATE IT 2007', type: 'mcq', level: 'Medium',
+      q: `Consider the following C program:<pre><code>#include &lt;stdio.h&gt;
+#define EOF -1
+void push (int); /* push the argument on the stack */
+int pop (void);  /* pop the top of the stack */
+void flagError ();
+int main ()
+{   int c, m, n, r;
+    while ((c = getchar ()) != EOF)
+    { if (isdigit (c) )
+          push (c);
+      else if ((c == '+') || (c == '*'))
+      {   m = pop ();
+          n = pop ();
+          r = (c == '+') ? n + m : n*m;
+          push (r);
+      }
+      else if (c != ' ')
+          flagError ();
+    }
+    printf("% c", pop ());
+}</code></pre>What is the output of the program for the following input?<br><code>5 2 * 3 3 2 + * +</code>`,
+      options: ['15', '25', '30', '150'],
+      answer: 1,
+      think: ['Code pehchano: digit → push, + ya * → do pop, result push. Yeh postfix evaluator hai.', '(GATE ne digits ko value ki tarah hi maana hai.)'],
+      steps: ['5 2 * → 10. Stack [10]', '3 3 2 → [10, 3, 3, 2]', '+ → 3 + 2 = 5 → [10, 3, 5]', '* → 3 × 5 = 15 → [10, 15]', '+ → 25 → output <b>25</b>'],
+      trick: 'Infix banao: 5*2 + 3*(3+2) = 10 + 15 = 25.'
+    },
+    {
+      pyq: 'GATE IT 2005', type: 'mcq', level: 'Medium',
+      q: 'A function f defined on stacks of integers satisfies the following properties. f(∅) = 0 and f(push(S, i)) = max(f(S), 0) + i for all stacks S and integers i.<br>If a stack S contains the integers 2, −3, 2, −1, 2 in order from bottom to top, what is f(S)?',
+      options: ['6', '4', '3', '2'],
+      answer: 2,
+      think: ['f ko neeche (bottom) se upar banao, jaise stack bana tha.', 'Har step: naya f = max(purana f, 0) + i.'],
+      steps: ['Push 2: max(0,0) + 2 = 2', 'Push −3: max(2,0) − 3 = −1', 'Push 2: max(−1,0) + 2 = 2', 'Push −1: max(2,0) − 1 = 1', 'Push 2: max(1,0) + 2 = <b>3</b>'],
+      trick: 'Yeh "maximum suffix sum ending at top" (Kadane jaisa) hai. Ulta (top se) mat karna, definition bottom se banti hai.'
+    },
+    {
+      pyq: 'GATE IT 2004', type: 'mcq', level: 'Medium',
+      q: 'A program attempts to generate as many permutations as possible of the string, \'abcd\' by pushing the characters a, b, c, d in the same order onto a stack, but it may pop off the top character at any time. Which one of the following strings CANNOT be generated using this program?',
+      options: ['abcd', 'dcba', 'cbad', 'cabd'],
+      answer: 3,
+      think: ['Stack permutation rule: koi letter nikla, toh usse pehle push hue aur abhi stack mein bache letters ulte order mein niklenge.'],
+      steps: ['D "cabd": c nikalne ke liye a, b push karne padenge (top b). Agla "a" chahiye, par top "b" hai → ✘', 'A: har letter push karke turant pop ✔', 'B: sab push, phir sab pop ✔', 'C: a, b, c push, pop c, pop b, pop a, push d, pop d ✔'],
+      trick: 'c ke turant baad a nahi aa sakta jab b beech mein dabaa ho.'
+    }
+  ]
+});
+
+addPYQ('stack', {
+  trend: `<p><b>+5 aur PYQs:</b> infix → postfix (CSE 1997, 2004, 2007), stack vs queue vs hash table matching (<b>GATE DA 2024</b>), aur priority queue se stack banana (CSE 1997). Infix-postfix ka asli hathiyaar: <b>operator stack</b> + precedence/associativity table.</p>`,
+  qs: [
+    {
+      pyq: 'GATE DS&AI 2024', type: 'mcq', level: 'Easy',
+      q: `Match the items in Column 1 with the items in Column 2 in the following table:<div class="tablewrap"><table class="t"><tr><th></th><th>Column 1</th><th></th><th>Column 2</th></tr><tr><td>(p)</td><td>First In First Out</td><td>(i)</td><td>Stacks</td></tr><tr><td>(q)</td><td>Lookup Operation</td><td>(ii)</td><td>Queues</td></tr><tr><td>(r)</td><td>Last In First Out</td><td>(iii)</td><td>Hash Tables</td></tr></table></div>`,
+      options: ['(p) − (ii), (q) − (iii), (r) − (i)', '(p) − (ii), (q) − (i), (r) − (iii)', '(p) − (i), (q) − (ii), (r) − (iii)', '(p) − (i), (q) − (iii), (r) − (ii)'],
+      answer: 0,
+      think: ['Teen definitions yaad ho toh 10 second ka sawal: FIFO = line (queue), LIFO = plates (stack), lookup = key se seedha dhoondhna (hash table).'],
+      steps: ['FIFO → Queue: (p)-(ii).', 'Lookup → Hash table, average O(1): (q)-(iii).', 'LIFO → Stack: (r)-(i).', 'Answer = <b>A</b>'],
+      trick: 'Pehla match pakka karo aur options kaato: (p)-(ii) sirf A aur B mein. (r)-(i) sirf A mein. Done.'
+    },
+    {
+      pyq: 'GATE CSE 2007', type: 'mcq', level: 'Medium',
+      q: `The following postfix expression with single digit operands is evaluated using a stack:<pre><code>8 2 3 ^ / 2 3 * + 5 1 * -</code></pre>Note that ^ is the exponentiation operator. The top two elements of the stack after the first * is evaluated are`,
+      options: ['6, 1', '5, 7', '3, 2', '1, 5'],
+      answer: 0,
+      think: ['Postfix evaluate: number aaye toh push, operator aaye toh do pop karo (pehla pop = right operand), result push.', 'Sawal sirf "pehle * ke baad" ka hai. Wahin ruk jaana, aage mat jaana.'],
+      steps: ['8, 2, 3 push → [8, 2, 3]', '^ : 2^3 = 8 → [8, 8]', '/ : 8/8 = 1 → [1]', '2, 3 push → [1, 2, 3]', '* : 2×3 = 6 → [1, 6]. Ye pehla * hai, ruko.', 'Top = 6, uske neeche 1. Answer = <b>A</b> (6, 1)'],
+      trick: 'Stack ko left (bottom) se right (top) likho. "Top two" = right se do: pehle top, phir neeche wala.'
+    },
+    {
+      pyq: 'GATE CSE 2004', type: 'mcq', level: 'Medium',
+      q: `Assume that the operators +, −, × are left associative and ^ is right associative. The order of precedence (from highest to lowest) is ^, ×, +, −. The postfix expression corresponding to the infix expression a + b × c − d ^ e ^ f is`,
+      options: ['a b c × + d e f ^ ^ −', 'a b c × + d e ^ f ^ −', 'a b + c × d − e ^ f ^', '− + a × b c ^ ^ d e f'],
+      answer: 0,
+      think: ['Dhyan do: yahan precedence normal nahi hai. + ka precedence − se <b>zyada</b> diya hai. Sawal jo bole wahi maano.', 'Pehle brackets lagao (sabse high precedence pehle), phir postfix likho.', '^ right associative: d ^ e ^ f = d ^ (e ^ f).'],
+      steps: ['^ pehle: d ^ (e ^ f).', '× : (b × c).', '+ : (a + (b × c)).', '− sabse last: (a + b×c) − (d ^ (e ^ f)).', 'Postfix: a b c × + &nbsp; d e f ^ ^ &nbsp; −', 'Answer = <b>A</b>'],
+      trick: 'Option D prefix hai (operator aage), C mein a+b pehle ho gaya (galat). A vs B: right associative ^ ka matlab dono ^ end mein saath: <b>d e f ^ ^</b>.'
+    },
+    {
+      pyq: 'GATE CSE 1997', type: 'mcq', level: 'Easy',
+      q: `Which of the following is essential for converting an infix expression to the postfix form efficiently?`,
+      options: ['An operator stack', 'An operand stack', 'An operand stack and an operator stack', 'A parse tree'],
+      answer: 0,
+      think: ['Infix → postfix mein operands (a, b, c) seedhe output mein chale jaate hain, unhe rokna nahi padta.', 'Sirf operators ko rokna padta hai jab tak unse bada/barabar precedence wala na aaye. Toh stack sirf operators ka.'],
+      steps: ['a + b × c: a output, + stack, b output, × stack (+ se bada), c output, end pe pop: × +.', 'Output: a b c × +. Sirf operator stack use hua.', 'Answer = <b>A</b>'],
+      trick: '<b>Convert</b> karna = operator stack. <b>Evaluate</b> karna (postfix ki value) = operand stack. Ye do alag cheezein hain.'
+    },
+    {
+      pyq: 'GATE CSE 1997', type: 'mcq', level: 'Medium',
+      q: `A priority queue Q is used to implement a stack that stores characters. PUSH (C) is implemented as INSERT (Q, C, K) where K is an appropriate integer key chosen by the implementation. POP is implemented as DELETEMIN(Q). For a sequence of operations, the keys chosen are in`,
+      options: ['non-increasing order', 'non-decreasing order', 'strictly increasing order', 'strictly decreasing order'],
+      answer: 3,
+      think: ['Stack ka rule: jo <b>sabse last</b> aaya woh pehle nikle.', 'DELETEMIN sabse chhoti key nikalta hai. Toh last aane wale ko sabse chhoti key milni chahiye.', 'Har naya element pichhle se chhoti key paaye → keys ghat-ti jaayengi.'],
+      steps: ['PUSH a (K=10), PUSH b (K=9), PUSH c (K=8).', 'DELETEMIN → c (8). Sahi, LIFO!', 'Agar do keys barabar hui toh tie mein koi bhi nikal sakta hai, LIFO toot sakta hai. Isliye <b>strictly</b> decreasing.', 'Answer = <b>D</b>'],
+      trick: 'Min-PQ se stack = strictly decreasing keys. Min-PQ se queue = strictly increasing keys. (Max-PQ mein ulta.)'
+    }
+  ]
+});

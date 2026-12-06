@@ -1,5 +1,5 @@
 // Offline support: cache the app files so it opens without internet after the first visit.
-const CACHE = 'da-guru-v124';
+const CACHE = 'da-guru-v126';
 const FILES = [
   './', './index.html', './css/style.css', './js/registry.js', './js/app.js', './manifest.webmanifest', './icons/icon.svg',
   "./data/dsa/01-python.js",
@@ -21,7 +21,9 @@ const FILES = [
   "./data/pyq/merge-quick.js",
   "./data/pyq/queue.js",
   "./data/pyq/searching.js",
+  "./data/pyq/shortest-path.js",
   "./data/pyq/stack.js",
+  "./data/pyq/traversals.js",
   "./data/pyq/trees-binary.js",
   "./data/pyq/trees-bst.js",
   "./data/pyq/trees-heap.js",

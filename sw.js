@@ -1,0 +1,33 @@
+// Offline support: cache the app files so it opens without internet after the first visit.
+const CACHE = 'da-guru-v2';
+const FILES = [
+  './', './index.html', './css/style.css', './js/registry.js', './js/app.js', './manifest.webmanifest', './icons/icon.svg',
+  "./data/dsa/01-python.js",
+  "./data/dsa/02-complexity.js",
+  "./data/dsa/03-stack.js",
+  "./data/dsa/04-queue.js",
+  "./data/dsa/05-linked-list.js",
+  "./data/dsa/06-trees.js",
+  "./data/dsa/07-hashing.js",
+  "./data/dsa/08-searching.js",
+  "./data/dsa/09-basic-sorts.js",
+  "./data/dsa/10-merge-quick.js",
+  "./data/dsa/11-graph-theory.js",
+  "./data/dsa/12-traversals.js",
+  "./data/dsa/13-shortest-path.js",
+];
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
+  self.clients.claim();
+});
+// Network first (so updates show up), cache as fallback when offline.
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(
+    fetch(e.request).then(r => {
+      if (r.ok && new URL(e.request.url).origin === location.origin) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+      return r;
+    }).catch(() => caches.match(e.request))
+  );
+});

@@ -189,6 +189,8 @@ table.t th{background:var(--brand-soft)}
 .q-done{color:var(--good);font-weight:800}
 .q-from{margin-left:auto;color:var(--muted);font-weight:700}
 .q-text{margin:10px 0}
+.q-text table.t{width:auto;min-width:220px;font-size:14px}
+.q-text table.t th,.q-text table.t td{padding:4px 12px}
 .opts{display:flex;flex-direction:column;gap:8px}
 .opt{position:relative;display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;background:var(--panel);transition:border-color .12s,background .12s}
 .opt:hover{border-color:var(--brand)}

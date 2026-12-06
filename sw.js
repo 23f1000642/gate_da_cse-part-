@@ -1,5 +1,5 @@
 // Offline support: cache the app files so it opens without internet after the first visit.
-const CACHE = 'da-guru-v149';
+const CACHE = 'da-guru-v153';
 const FILES = [
   './', './index.html', './css/style.css', './js/registry.js', './js/app.js', './manifest.webmanifest', './icons/icon.svg',
   "./data/dsa/01-python.js",
@@ -25,10 +25,13 @@ const FILES = [
   "./data/calc/01-limits.js",
   "./data/calc/02-continuity.js",
   "./data/calc/03-maxima.js",
+  "./data/logic/01-propositional.js",
+  "./data/logic/02-fol.js",
   "./data/pyq/basic-sorts.js",
   "./data/pyq/complexity.js",
   "./data/pyq/continuity.js",
   "./data/pyq/er-model.js",
+  "./data/pyq/fol.js",
   "./data/pyq/graph-theory.js",
   "./data/pyq/hashing.js",
   "./data/pyq/indexing.js",
@@ -37,6 +40,7 @@ const FILES = [
   "./data/pyq/maxima.js",
   "./data/pyq/merge-quick.js",
   "./data/pyq/normalization.js",
+  "./data/pyq/propositional.js",
   "./data/pyq/python.js",
   "./data/pyq/queue.js",
   "./data/pyq/relational-algebra.js",

@@ -35,7 +35,7 @@
     trees: 'BST', hashing: 'h(k)', searching: 'log n', 'basic-sorts': 'n²', 'merge-quick': 'D&C',
     'graph-theory': 'V,E', traversals: 'BFS', 'shortest-path': 'S→D',
     'er-model': 'ER', 'relational-model': 'Key', 'relational-algebra': 'σπ⋈', 'relational-calculus': '∃∀', sql: 'SQL', normalization: 'NF', indexing: 'B+',
-    limits: 'lim', continuity: 'f′(x)', maxima: 'max'
+    limits: 'lim', continuity: 'f′(x)', maxima: 'max', propositional: 'p→q', fol: '∀∃'
   };
   const glyph = (t, cls) => `<span class="glyph ${cls || ''}" aria-hidden="true">${GLYPH[t.id] || t.title[0]}</span>`;
 

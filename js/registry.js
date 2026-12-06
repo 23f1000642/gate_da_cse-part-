@@ -3,7 +3,7 @@
 window.SUBJECTS = [
   { id: 'dsa', title: 'Programming, Data Structures & Algorithms', short: 'DS & Algo', ready: true },
   { id: 'dbms', title: 'DBMS & Warehousing', short: 'DBMS', ready: true },
-  { id: 'calc', title: 'Calculus & Optimization', short: 'Calculus', ready: false },
+  { id: 'calc', title: 'Calculus & Optimization', short: 'Calculus', ready: true },
   { id: 'logic', title: 'Logic (Propositional & Predicate)', short: 'Logic', ready: false }
 ];
 window.TOPICS = [];

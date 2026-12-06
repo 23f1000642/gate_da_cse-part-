@@ -1,13 +1,21 @@
 addPYQ('er-model', {
-  trend: `<p><b>ER model ke 12 objective PYQs (2004–2026)</b>. GATE DA ne abhi tak seedha ER diagram nahi poocha, par CSE mein lagbhag har 2-3 saal mein ek. Sabse zyada poocha gaya: <b>ER se minimum kitni tables</b>.</p>
+  trend: `<p><b>ER model ke 13 objective PYQs (2004–2026)</b>. GATE DA 2026 ne 2 marks ka "minimum tables" sawal poocha. CSE mein lagbhag har 2-3 saal mein ek. Sabse zyada poocha gaya: <b>ER se minimum kitni tables</b>.</p>
 <div class="tablewrap"><table class="t">
 <tr><th>Pattern</th><th>Kitni baar</th><th>Example PYQs</th></tr>
-<tr><td><b>Minimum tables / kaunsi table mein kya</b></td><td>6</td><td>CSE 2017, 2015, 2008 (×2), 2005, IT 2004</td></tr>
+<tr><td><b>Minimum tables / kaunsi table mein kya</b></td><td>7</td><td><b>DA 2026</b>, CSE 2017, 2015, 2008 (×2), 2005, IT 2004</td></tr>
 <tr><td><b>Weak entity, participation, cardinality ka matlab</b></td><td>4</td><td>CSE 2024, 2020, 2018, 2012</td></tr>
 <tr><td>Attribute kahan jaaye / schema levels</td><td>2</td><td>CSE 2026, IT 2005</td></tr>
 </table></div>
 <div class="remember">Tables ginne ka formula: entities + M:N relationships + multivalued attributes. 1:N aur 1:1 merge ho jaate hain.</div>`,
   qs: [
+    {
+      pyq: 'GATE DA 2026', type: 'nat', level: 'Medium',
+      q: `Consider an ER model with the entities E1 (A<sub>11</sub>, A<sub>12</sub>, A<sub>13</sub>) and E2 (A<sub>21</sub>, A<sub>22</sub>, A<sub>23</sub>), where, A<sub>11</sub>, A<sub>12</sub>, A<sub>13</sub> are the attributes of E1, and A<sub>21</sub>, A<sub>22</sub>, A<sub>23</sub> are the attributes of E2. Let A<sub>22</sub> be a multi-valued attribute. A<sub>11</sub> and A<sub>21</sub> are the primary keys of E1 and E2, respectively.<br>Let R12 be a many-to-many relationship between E1 and E2. Participation of both E1 and E2 in R12 is total.<br>The minimum number of relations required to convert the ER model into relational model (assuming there is no other functional dependency) where each relation is in third normal form (3NF) is ______. (Answer in integer)`,
+      answer: 4,
+      think: ['Formula: entities + M:N relationships + multivalued attributes.', 'Total participation dekh ke M:N ko merge karne ka mann karega. Mat karo! M:N kabhi merge nahi hota.'],
+      steps: ['E1(A11, A12, A13) → 1.', 'E2(A21, A23) → 1.', 'A22 multivalued → E2_A22(A21, A22) → 1.', 'R12 M:N → R12(A11, A21) → 1.', 'Total = <b>4</b>'],
+      trick: 'Total participation sirf 1:1 / 1:N mein merge ka faisla badalti hai. M:N = hamesha alag table.'
+    },
     {
       pyq: 'GATE CSE 2026', type: 'mcq', level: 'Easy',
       q: `In the context of DBMS, consider the two sets T and S given below.<div class="tablewrap"><table class="t"><tr><th>T</th><th>S</th></tr><tr><td>I: Logical schema</td><td>L: Views</td></tr><tr><td>II: Physical schema</td><td>M: File organization and indexes</td></tr><tr><td>III: External schema</td><td>N: Relations</td></tr></table></div>Which one of the following is the correct match from T to S?`,

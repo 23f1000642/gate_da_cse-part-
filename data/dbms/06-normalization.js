@@ -1,5 +1,5 @@
 addTopic({
-  id: 'normalization', subject: 'dbms', order: 106, group: 'DBMS: Design', emoji: '🧹',
+  id: 'normalization', subject: 'dbms', order: 106, group: 'DBMS: Normalization', emoji: '🧹',
   title: 'Functional Dependencies aur Normalization',
   tagline: 'Closure nikaalo, key dhoondho, normal form pehchano: DBMS ka sabse scoring hissa',
   story: `<p>Beta, ek school ki register socho jisme har line mein likha hai: roll no, naam, class teacher ka naam, class teacher ka phone. Class 8 mein 40 bachche hain toh teacher ka phone <b>40 baar</b> likha hai. Kal phone badla toh 40 jagah badalna padega. Ek jagah bhool gaye toh register jhooth bolne lagega.</p>
